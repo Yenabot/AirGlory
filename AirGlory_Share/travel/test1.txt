@@ -1,0 +1,14 @@
+@echo off
+set gframe=1
+
+:gframeloop
+cls
+if exist %gframe%.txt (goto gframetrue) else goto gframefalse
+:gframetrue
+type %gframe%.txt
+@timeout /t 0 /nobreak > nul
+@timeout /t 0 /nobreak > nul
+set /a gframe=gframe+1
+goto gframeloop
+:gframefalse
+echo end
